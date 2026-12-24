@@ -1,6 +1,8 @@
 """Draw the profile images and refresh the activity figures in README.md.
 
-Uses only public data, read through the GitHub search API with the `gh` command.
+Counts public and private work through the GitHub search API with the `gh` command.
+Only totals are written: no private repository name ever reaches the page or the log.
+The token needs read access to the private repositories; without it nothing is changed.
 Run: GH_TOKEN=... python3 scripts/build_profile.py
 """
 import json
@@ -62,17 +64,22 @@ def month_end(month):
     return date.fromordinal(first_of_next.toordinal() - 1).isoformat()
 
 
+def count(kind, query):
+    return search(kind, query, per_page=1)["total_count"]
+
+
 def collect():
+    if not count("issues", f"author:{LOGIN} is:pr is:private"):
+        raise SystemExit("This token cannot see private repositories, so the figures were left as they are.")
     months = last_months(date.today())
-    commits = [search("commits", f"author:{LOGIN} is:public committer-date:{m}-01..{month_end(m)}",
-                      per_page=1)["total_count"] for m in months]
-    pulls = search_all("issues", f"author:{LOGIN} is:pr is:public")
-    opened = Counter(p["created_at"][:7] for p in pulls)
-    repos = search_all("repositories", f"user:{LOGIN} is:public fork:false")
+    spans = [f"{m}-01..{month_end(m)}" for m in months]
+    repos = search_all("repositories", f"user:{LOGIN} fork:false")
     languages = Counter(r["language"] for r in repos if r["language"])
-    return dict(months=months, commits=commits, pulls=[opened[m] for m in months],
-                pulls_total=len(pulls),
-                pulls_merged=sum(bool(p["pull_request"]["merged_at"]) for p in pulls),
+    return dict(months=months,
+                commits=[count("commits", f"author:{LOGIN} committer-date:{span}") for span in spans],
+                pulls=[count("issues", f"author:{LOGIN} is:pr created:{span}") for span in spans],
+                pulls_total=count("issues", f"author:{LOGIN} is:pr"),
+                pulls_merged=count("issues", f"author:{LOGIN} is:pr is:merged"),
                 repos=len(repos),
                 languages=sorted(languages.items(), key=lambda kv: (-kv[1], kv[0]))[:6])
 
@@ -100,6 +107,10 @@ def month_name(month):
     return date.fromisoformat(month + "-01").strftime("%b")
 
 
+def short(value):
+    return str(value) if value < 1000 else f"{value / 1000:.1f}k"
+
+
 def columns(title, subtitle, months, values, t):
     w, h, left, right, top, base = 400, 230, 22, 378, 84, 190
     step, bar, peak = (right - left) / len(values), 18, max(max(values), 1)
@@ -112,7 +123,7 @@ def columns(title, subtitle, months, values, t):
             y, r = base - height, min(4, height)
             out.append(f'<path fill="{t["accent"]}" d="M{x:g} {base}V{y + r:g}Q{x:g} {y:g} {x + r:g} {y:g}'
                        f'H{x + bar - r:g}Q{x + bar:g} {y:g} {x + bar:g} {y + r:g}V{base}Z"/>')
-            out.append(text(cx, y - 6, value, 12, t["ink"], 600, "middle"))
+            out.append(text(cx, y - 6, short(value), 12, t["ink"], 600, "middle"))
         out.append(text(cx, base + 20, month_name(month), 11.5, t["muted"], 400, "middle"))
     return card(w, h, "".join(out), t)
 
@@ -120,7 +131,7 @@ def columns(title, subtitle, months, values, t):
 def languages_card(data, t):
     left, bar_x, peak = 22, 150, data["languages"][0][1]
     out = [text(left, 34, "Main languages", 17, t["ink"], 600),
-           text(left, 55, "Public repositories, by main language", 13, t["muted"])]
+           text(left, 55, "Repositories, by main language", 13, t["muted"])]
     for i, (name, count) in enumerate(data["languages"]):
         y = 74 + i * 24
         width = 190 * count / peak
@@ -132,11 +143,11 @@ def languages_card(data, t):
 
 def summary_card(data, t):
     figures = [(sum(data["commits"]), "commits in 12 months"), (data["pulls_total"], "pull requests opened"),
-               (data["pulls_merged"], "pull requests merged"), (data["repos"], "public repositories")]
-    out = [text(22, 34, "In numbers", 17, t["ink"], 600), text(22, 55, "Public work on GitHub", 13, t["muted"])]
+               (data["pulls_merged"], "pull requests merged"), (data["repos"], "repositories")]
+    out = [text(22, 34, "In numbers", 17, t["ink"], 600), text(22, 55, "Public and private work on GitHub", 13, t["muted"])]
     for i, (value, label) in enumerate(figures):
         x, y = 22 + 186 * (i % 2), 112 + 72 * (i // 2)
-        out += [text(x, y, value, 34, t["accent"], 700), text(x, y + 22, label, 13, t["muted"])]
+        out += [text(x, y, f"{value:,}", 34, t["accent"], 700), text(x, y + 22, label, 13, t["muted"])]
     return card(400, 230, "".join(out), t)
 
 
@@ -198,7 +209,7 @@ def banner(t):
 
 def table(data):
     rows = ["| Month | Commits | Pull requests opened |", "| :-- | --: | --: |"]
-    rows += [f"| {month_name(m)} {m[:4]} | {c} | {p} |"
+    rows += [f"| {month_name(m)} {m[:4]} | {c:,} | {p:,} |"
              for m, c, p in zip(data["months"], data["commits"], data["pulls"])]
     return "\n".join(rows)
 
@@ -210,8 +221,8 @@ def main():
     for name, t in THEMES.items():
         images = {
             "banner": banner(t),
-            "commits": columns("Commits per month", f"Public repositories, {period}", data["months"], data["commits"], t),
-            "pulls": columns("Pull requests per month", f"Opened in public, {period}", data["months"], data["pulls"], t),
+            "commits": columns("Commits per month", f"Public and private, {period}", data["months"], data["commits"], t),
+            "pulls": columns("Pull requests per month", f"Public and private, {period}", data["months"], data["pulls"], t),
             "languages": languages_card(data, t),
             "summary": summary_card(data, t),
             **{key: flow_card(title, steps, t) for key, (title, steps) in FLOWS.items()},

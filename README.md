@@ -27,10 +27,10 @@ Built at 5BSS. Their source code is private, but the products are online.
 
 ## Activity on GitHub
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/summary-dark.svg"><img src="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/summary-light.svg" width="400" alt="Public work in numbers: commits, pull requests and repositories"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/languages-dark.svg"><img src="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/languages-light.svg" width="400" alt="Public repositories by main language"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/commits-dark.svg"><img src="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/commits-light.svg" width="400" alt="Commits per month in public repositories, last 12 months"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/pulls-dark.svg"><img src="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/pulls-light.svg" width="400" alt="Pull requests opened per month in public, last 12 months"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/summary-dark.svg"><img src="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/summary-light.svg" width="400" alt="Public and private work in numbers: commits, pull requests and repositories"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/languages-dark.svg"><img src="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/languages-light.svg" width="400" alt="Repositories by main language"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/commits-dark.svg"><img src="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/commits-light.svg" width="400" alt="Commits per month in public and private repositories, last 12 months"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/pulls-dark.svg"><img src="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/pulls-light.svg" width="400" alt="Pull requests opened per month in public and private repositories, last 12 months"></picture>
 
 <details>
 <summary>Monthly figures as a table</summary>
@@ -38,23 +38,23 @@ Built at 5BSS. Their source code is private, but the products are online.
 <!-- figures:start -->
 | Month | Commits | Pull requests opened |
 | :-- | --: | --: |
-| Jan 2026 | 0 | 0 |
-| Feb 2026 | 4 | 0 |
-| Mar 2026 | 0 | 0 |
-| Apr 2026 | 0 | 0 |
-| May 2026 | 0 | 0 |
-| Jun 2026 | 7 | 0 |
-| Jul 2026 | 0 | 0 |
-| Aug 2026 | 8 | 0 |
-| Sep 2026 | 193 | 18 |
-| Oct 2026 | 11 | 4 |
-| Nov 2026 | 8 | 4 |
-| Dec 2026 | 2 | 1 |
+| Jan 2026 | 36 | 0 |
+| Feb 2026 | 121 | 0 |
+| Mar 2026 | 104 | 0 |
+| Apr 2026 | 106 | 0 |
+| May 2026 | 61 | 0 |
+| Jun 2026 | 34 | 0 |
+| Jul 2026 | 60 | 0 |
+| Aug 2026 | 68 | 0 |
+| Sep 2026 | 656 | 113 |
+| Oct 2026 | 2,219 | 570 |
+| Nov 2026 | 1,126 | 90 |
+| Dec 2026 | 656 | 191 |
 <!-- figures:end -->
 
 </details>
 
-<sub>Public repositories only. Most of my product work is in private repositories and is not counted here. Updated every day.</sub>
+<sub>Public and private repositories. Private work is shown as totals only.</sub>
 
 ## Open source
 
