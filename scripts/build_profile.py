@@ -5,7 +5,9 @@ Only totals are written: no private repository name ever reaches the page or the
 The token needs read access to the private repositories; without it nothing is changed.
 Run: GH_TOKEN=... python3 scripts/build_profile.py
 """
+import hashlib
 import json
+import re
 import subprocess
 import time
 from collections import Counter
@@ -214,6 +216,14 @@ def table(data):
     return "\n".join(rows)
 
 
+def stamp_images(readme):
+    """Give each image address a version, so apps and browsers never show an old copy."""
+    def versioned(match):
+        digest = hashlib.sha256((ASSETS / match[1]).read_bytes()).hexdigest()[:8]
+        return f"/assets/{match[1]}?v={digest}"
+    return re.sub(r"/assets/([\w-]+\.svg)(?:\?v=\w+)?", versioned, readme)
+
+
 def main():
     data = collect()
     period = f'{month_name(data["months"][0])} {data["months"][0][:4]} to {month_name(data["months"][-1])} {data["months"][-1][:4]}'
@@ -233,7 +243,8 @@ def main():
     readme = ROOT / "README.md"
     before, rest = readme.read_text(encoding="utf-8").split("<!-- figures:start -->")
     after = rest.split("<!-- figures:end -->")[1]
-    readme.write_text(f"{before}<!-- figures:start -->\n{table(data)}\n<!-- figures:end -->{after}", encoding="utf-8")
+    page = f"{before}<!-- figures:start -->\n{table(data)}\n<!-- figures:end -->{after}"
+    readme.write_text(stamp_images(page), encoding="utf-8")
     print(json.dumps(data))
 
 
