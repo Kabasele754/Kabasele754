@@ -1,12 +1,18 @@
-# Achille Kabasele Kankonde
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Achille Kabasele Kankonde, Computer Vision and Software Engineer. Object recognition, 360° photos and 3D reconstruction, and the web and mobile apps around them."></picture>
 
-**Computer Vision and Software Engineer · Co-founder of [5BSS](https://5bss.com/)**
-
-I develop computer vision software that recognizes objects, erases them from 360° photos and reconstructs buildings in 3D. I also build the web and mobile applications around it with Python, Django and Flutter.
+Co-founder of [5BSS](https://5bss.com/), a software company building web and mobile products. I develop computer vision software that recognizes objects, erases them from 360° photos and reconstructs buildings in 3D, and I build the applications around it with Python, Django and Flutter.
 
 Johannesburg, South Africa · French (native), English (professional)
 
-[LinkedIn](https://www.linkedin.com/in/achille-kabasele-ach) · [YouTube](https://www.youtube.com/@achillekabasele8455) · [PyPI](https://pypi.org/project/media-optimization-engine/) · [5bss.com](https://5bss.com/)
+**[LinkedIn](https://www.linkedin.com/in/achille-kabasele-ach)** · **[YouTube](https://www.youtube.com/@achillekabasele8455)** · **[PyPI](https://pypi.org/project/media-optimization-engine/)** · **[5bss.com](https://5bss.com/)**
+
+## Computer vision work
+
+What I built for [Twinscopes](https://twinscopes.com/), from the photo to the result:
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/flow-removal-dark.svg"><img src="assets/flow-removal-light.svg" width="264" alt="Object removal: from a 360° photo, one click marks a person, object or tripod, MobileSAM outlines it, and LaMa fills in the background."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/flow-3d-dark.svg"><img src="assets/flow-3d-light.svg" width="264" alt="3D reconstruction: overlapping 360° photos of a building, camera positions found with COLMAP, 3D geometry, then a textured model."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/flow-products-dark.svg"><img src="assets/flow-products-light.svg" width="264" alt="Product matching: YOLO, Florence-2 and PaddleOCR find objects and text, products are ranked by image similarity, the merchant confirms each match, and it goes live in the tour."></picture>
 
 ## Products
 
@@ -19,18 +25,43 @@ Built at 5BSS. Their source code is private, but the products are online.
 | **[Ziarama](https://ziarama.com/)** | Event and wedding management, from invitations to guest check-in | Django, Flutter |
 | **[TrustMySecurity](https://trustmysecurity.com/)** | Scheduling, patrols and incident tracking for security teams | Django, Flutter, WebSockets |
 
-## Computer vision work
+## Activity on GitHub
 
-What I built for Twinscopes:
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/summary-dark.svg"><img src="assets/summary-light.svg" width="400" alt="Public work in numbers: commits, pull requests and repositories"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg"><img src="assets/languages-light.svg" width="400" alt="Public repositories by main language"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/commits-dark.svg"><img src="assets/commits-light.svg" width="400" alt="Commits per month in public repositories, last 12 months"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pulls-dark.svg"><img src="assets/pulls-light.svg" width="400" alt="Pull requests opened per month in public, last 12 months"></picture>
 
-- **Object removal.** One click outlines a person, object or tripod with MobileSAM, and LaMa fills in the background of the 360° photo.
-- **3D reconstruction.** A pipeline turns overlapping 360° photos into a textured model of the building.
-- **Object recognition.** YOLO, YOLO-World, Florence-2 and PaddleOCR work together to name objects and read text.
-- **Product matching.** Catalogue products are ranked by image similarity, and the merchant confirms each match.
+<details>
+<summary>Monthly figures as a table</summary>
+
+<!-- figures:start -->
+| Month | Commits | Pull requests opened |
+| :-- | --: | --: |
+| Jan 2026 | 0 | 0 |
+| Feb 2026 | 4 | 0 |
+| Mar 2026 | 0 | 0 |
+| Apr 2026 | 0 | 0 |
+| May 2026 | 0 | 0 |
+| Jun 2026 | 7 | 0 |
+| Jul 2026 | 0 | 0 |
+| Aug 2026 | 8 | 0 |
+| Sep 2026 | 193 | 18 |
+| Oct 2026 | 11 | 4 |
+| Nov 2026 | 8 | 4 |
+| Dec 2026 | 2 | 1 |
+<!-- figures:end -->
+
+</details>
+
+<sub>Public repositories only. Most of my product work is in private repositories and is not counted here. Updated every day.</sub>
 
 ## Open source
 
 - **[Media Optimization Engineer](https://github.com/Kabasele754/media-optimization-engine)**: a Python and Django package that makes images and 360° photos load faster, with AVIF and WebP versions and tiles for 360° viewers.
+
+  [![PyPI version](https://img.shields.io/pypi/v/media-optimization-engine?label=PyPI&color=0b6b63)](https://pypi.org/project/media-optimization-engine/) [![Tests](https://github.com/Kabasele754/media-optimization-engine/actions/workflows/validate.yml/badge.svg?branch=master)](https://github.com/Kabasele754/media-optimization-engine/actions/workflows/validate.yml)
+
   ```bash
   pip install media-optimization-engine
   ```
