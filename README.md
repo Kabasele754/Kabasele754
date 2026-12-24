@@ -66,7 +66,12 @@ Built at 5BSS. Their source code is private, but the products are online.
   pip install media-optimization-engine
   ```
 - **[BG Remover Pro](https://github.com/Kabasele754/flutter-bg-remover-pro)**: a Flutter module that removes image backgrounds on the phone itself, without a server.
-- **[Django High-Performance API](https://github.com/Kabasele754/django-redis-high-perf-api)**: an example REST API with Redis caching, PostgreSQL and Docker.
+
+  <img src="https://raw.githubusercontent.com/Kabasele754/Kabasele754/HEAD/assets/bg-remover-demo.jpg" width="560" alt="A coffee cup on a wooden table, then the same cup with the background removed">
+
+  <sub>Real output of the module's model, with no retouching. Photo by Rachel Michetti, CC0.</sub>
+
+- **[Django High-Performance API](https://github.com/Kabasele754/django-redis-high-perf-api)**: an example REST API that loads lists in one query and serves repeated requests from Redis.
 
 ## Skills
 
