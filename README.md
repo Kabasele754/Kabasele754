@@ -60,7 +60,7 @@ Built at 5BSS. Their source code is private, but the products are online.
 
 - **[Media Optimization Engineer](https://github.com/Kabasele754/media-optimization-engine)**: a Python and Django package that makes images and 360° photos load faster, with AVIF and WebP versions and tiles for 360° viewers.
 
-  [![PyPI version](https://img.shields.io/pypi/v/media-optimization-engine?label=PyPI&color=0b6b63)](https://pypi.org/project/media-optimization-engine/) [![Tests](https://github.com/Kabasele754/media-optimization-engine/actions/workflows/validate.yml/badge.svg?branch=master)](https://github.com/Kabasele754/media-optimization-engine/actions/workflows/validate.yml)
+  [![Tests](https://github.com/Kabasele754/media-optimization-engine/actions/workflows/validate.yml/badge.svg?branch=master)](https://github.com/Kabasele754/media-optimization-engine/actions/workflows/validate.yml)
 
   ```bash
   pip install media-optimization-engine
